@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>TypeMaster AI</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192.png?text=TM">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(var(--color-primary) / <alpha-value>)',
+              secondary: '#10b981', 
+              accent: '#f43f5e', 
+              dark: '#0f172a',
+              'glass-white': 'rgba(255, 255, 255, 0.1)',
+              'glass-dark': 'rgba(0, 0, 0, 0.4)',
+            },
+            fontFamily: {
+              mono: ['"Fira Code"', 'monospace'],
+              sans: ['"Inter"', 'sans-serif'],
+            },
+            animation: {
+              'blob': 'blob 10s infinite',
+              'fire-pulse': 'firePulse 0.1s infinite alternate',
+              'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+              'burn': 'burnText 0.1s infinite alternate',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              firePulse: {
+                '0%': { boxShadow: '0 0 15px #ff4500, inset 0 0 5px #ff8c00' },
+                '100%': { boxShadow: '0 0 35px #ff0000, inset 0 0 20px #ffff00' },
+              },
+              burnText: {
+                '0%': { textShadow: '0 0 4px #fff, 0 -2px 5px #fffd55, 0 -5px 10px #ff0000' },
+                '100%': { textShadow: '0 0 2px #fff, 0 -1px 2px #fffd55, 0 -3px 5px #ff0000' }
+              },
+              shake: {
+                '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: white; }
+      .font-mono { font-family: 'Fira Code', monospace; }
+      
+      :root {
+        --color-primary: 99 102 241;
+      }
+
+      /* Deep Cosmic Background */
+      .bg-mesh {
+        background-color: #0f172a; 
+        background-image: 
+          radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.2) 0px, transparent 50%),
+          radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.2) 0px, transparent 50%),
+          radial-gradient(at 50% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 60%);
+        background-attachment: fixed;
+      }
+
+      /* Glassmorphism Cards */
+      .glass-panel {
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+      /* REAL FIRE EFFECT - SCREEN OVERLAY */
+      .screen-fire-overlay {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 75%;
+        background: linear-gradient(to top, rgba(255, 69, 0, 0.6) 0%, rgba(255, 140, 0, 0.2) 40%, transparent 100%);
+        z-index: 0;
+        pointer-events: none;
+        animation: fire-rise 1.5s infinite alternate ease-in-out;
+        mix-blend-mode: hard-light;
+      }
+      
+      /* Intense glowing embers */
+      .screen-fire-particles {
+         position: fixed;
+         inset: 0;
+         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+         opacity: 0.4;
+         mix-blend-mode: color-dodge;
+         z-index: 0;
+         pointer-events: none;
+         animation: pulse-ember 2s infinite;
+      }
+
+      @keyframes fire-rise {
+        0% { transform: scaleY(1); opacity: 0.8; filter: hue-rotate(0deg); }
+        100% { transform: scaleY(1.05); opacity: 1; filter: hue-rotate(-10deg); }
+      }
+      
+      @keyframes pulse-ember {
+        0% { opacity: 0.3; }
+        50% { opacity: 0.6; }
+        100% { opacity: 0.3; }
+      }
+
+      /* KEYBOARD ON FIRE CLASS - Matches user reference image */
+      .keyboard-on-fire .key-cap {
+        border-color: #ff4500 !important;
+        background: linear-gradient(180deg, #1a0500 0%, #4a0f00 100%) !important;
+        color: #ffaa00 !important;
+        box-shadow: 
+            0 0 10px #ff4500, 
+            inset 0 0 10px #ff8c00,
+            0 0 20px rgba(255, 0, 0, 0.5) !important;
+        animation: flickerKey 0.08s infinite alternate;
+        text-shadow: 0 0 4px #fff, 0 0 8px #ffaa00;
+      }
+      
+      @keyframes flickerKey {
+        0% { opacity: 0.9; box-shadow: 0 0 10px #ff4500, inset 0 0 5px #ff8c00; }
+        100% { opacity: 1; box-shadow: 0 0 25px #ff2200, inset 0 0 15px #ffff00; }
+      }
+
+      .fire-text-wild {
+        color: white;
+        animation: burnText 0.1s infinite alternate;
+      }
+
+      * { transition-property: color, background-color, border-color, transform, opacity, box-shadow; transition-duration: 200ms; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.5.1",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+<script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(req => console.log('Service Worker Registered!', req))
+          .catch(err => console.log('Service Worker registration failed', err));
+      });
+    }
+</script>
+</head>
+  <body class="bg-mesh text-gray-100 min-h-screen">
+    <div id="root"></div>
+  </body>
+</html>
